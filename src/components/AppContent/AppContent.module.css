@@ -10,6 +10,10 @@
 
 
 }
+.header{
+    height : 40px;
+    background-color: bisque;
+}
 
 .current_weather_container{
     width:  30rem;
