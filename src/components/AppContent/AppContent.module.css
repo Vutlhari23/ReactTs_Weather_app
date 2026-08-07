@@ -1,0 +1,42 @@
+.app_content{
+   align-items: center;
+   text-align: center;
+   justify-content: center;
+
+    
+
+ 
+
+
+
+}
+
+.current_weather_container{
+    width:  30rem;
+    height:40rem;
+    background-color: aqua;
+    border-radius: 40px;
+    padding:20px;
+    justify-content: center;
+    align-items: center;
+    margin-left: 20%;  
+    position: relative;
+}
+
+.hourly_weather_container{
+
+    width: 100%;
+    height: 100px;
+    background-color: brown;
+    
+    
+}
+
+.daily_weather_container{
+
+   width: 100%;
+    height: 100px;
+    background-color: brown;
+    
+
+}
