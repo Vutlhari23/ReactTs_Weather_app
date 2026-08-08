@@ -13,9 +13,13 @@ export const AppContent = () => {
         <ContentContainer className={styles['current_weather_container']}>
 
             <ContentContainer className={styles.header}>
-            
+            <div>
             <i className="bi bi-search"></i>
-            <i className="bi bi-geo-alt"></i>
+            </div><div>
+            <i className="bi bi-geo-alt"
+
+            title="Use my location"></i>
+            </div>
         </ContentContainer>
             <p>The current weather will display here </p>
 

@@ -12,7 +12,8 @@
 }
 .header{
     height : 40px;
-    background-color: bisque;
+    display: flex;
+    justify-content: space-between;
 }
 
 .current_weather_container{
