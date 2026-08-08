@@ -1,9 +1,17 @@
-#main_app_content{
- justify-content: center;
- align-items: center;
- background-color: blueviolet;
-width: 80%;
 
+#main_app_content {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+}
 
+body {
+  margin: 0;
+  font-family: Inter, Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
+}
+
+button {
+  cursor: pointer;
 }
