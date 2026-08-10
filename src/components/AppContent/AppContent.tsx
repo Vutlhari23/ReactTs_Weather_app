@@ -1,12 +1,12 @@
 import { ContentContainer } from "../ContentContainer/ContentContainer";
 import styles from "../AppContent/AppContent.module.css"
 import { Text } from "../Text/Text";
-import { TextInput } from "../TextInput/TextInput";
-import { Button } from "../Button/Button";
-import React, { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CurrentCard} from '../CurrentCard/CurrentCard'
 import { DailyCard } from "../DailyCard/DailyCard"
 import { HourlyCard } from "../HourlyCard/HourlyCard"
+import { MenuBar } from "../MenuBar/MenuBar";
+import type { NotificationApi } from "../Notification/Notification";
 
 import type {
   CurrentWeather,
@@ -19,10 +19,40 @@ export const AppContent = () => {
   const [longitude, setLongitude] = useState<number | null>(null);
   const [searchCity, setSearchCity] = useState("");
   const [locationName, setLocationName] = useState("Your location");
+  const notificationApiRef = useRef<NotificationApi | null>(null);
 
   const [currentWeather, setCurrentWeather] = useState<CurrentWeather | null>(null);
   const [hourlyWeather, setHourlyWeather] = useState<HourlyWeather[]>([]);
   const [dailyWeather, setDailyWeather] = useState<DailyWeather[]>([]);
+  const [offlineMessage, setOfflineMessage] = useState("");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [unit, setUnit] = useState<"celsius" | "fahrenheit">("celsius");
+
+  useEffect(() => {
+    try {
+      const cachedTheme = localStorage.getItem("weather-theme");
+      if (cachedTheme === "dark" || cachedTheme === "light") {
+        setTheme(cachedTheme);
+      }
+
+      const cachedUnit = localStorage.getItem("weather-unit");
+      if (cachedUnit === "celsius" || cachedUnit === "fahrenheit") {
+        setUnit(cachedUnit);
+      }
+
+      const cached = localStorage.getItem("weather-cache");
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        setCurrentWeather(parsed.currentWeather);
+        setHourlyWeather(parsed.hourlyWeather || []);
+        setDailyWeather(parsed.dailyWeather || []);
+        setLocationName(parsed.locationName || "Your location");
+        setOfflineMessage("Showing cached weather data while offline.");
+      }
+    } catch (error) {
+      console.error("Failed to load cached weather data", error);
+    }
+  }, []);
 
   useEffect(() => {
     if (latitude === null || longitude === null) return;
@@ -39,23 +69,27 @@ export const AppContent = () => {
         console.log(data);
 
         // Current Weather
+        const convertedTemp = unit === "fahrenheit" ? data.current.temperature_2m * 1.8 + 32 : data.current.temperature_2m;
+
         setCurrentWeather({
           city: locationName,
-          temperature: data.current.temperature_2m,
+          temperature: convertedTemp,
           humidity: `${data.current.relative_humidity_2m}%`,
           windspeed: `${data.current.wind_speed_10m} km/h`,
           description: "Current conditions",
           time: data.current.time,
         });
 
+        notificationApiRef.current?.maybeShowWeatherAlert(data.current, locationName);
+
         // Hourly Weather
 
         const today = data.current.time.split("T")[0];      
         const hourly = data.hourly.time
         .map((time: string, index: number): HourlyWeather => ({
-            city: searchCity,
+            city: locationName,
 
-            temperature: data.hourly.temperature_2m[index],
+            temperature: unit === "fahrenheit" ? data.hourly.temperature_2m[index] * 1.8 + 32 : data.hourly.temperature_2m[index],
             humidity: `${data.hourly.relative_humidity_2m[index]}%`,
             windspeed: `${data.hourly.wind_speed_10m[index]} km/h`,
             time,
@@ -68,21 +102,51 @@ export const AppContent = () => {
         
         const daily = data.daily.time.map((date: string, index: number) => ({
             date,
-            high: data.daily.temperature_2m_max[index],
-            low: data.daily.temperature_2m_min[index],
+            high: unit === "fahrenheit" ? data.daily.temperature_2m_max[index] * 1.8 + 32 : data.daily.temperature_2m_max[index],
+            low: unit === "fahrenheit" ? data.daily.temperature_2m_min[index] * 1.8 + 32 : data.daily.temperature_2m_min[index],
             description: "Forecast available",
         }));
 
         setDailyWeather(daily);
 
+        if (typeof window !== "undefined") {
+          localStorage.setItem(
+            "weather-cache",
+            JSON.stringify({
+              currentWeather: {
+                city: locationName,
+                temperature: unit === "fahrenheit" ? data.current.temperature_2m * 1.8 + 32 : data.current.temperature_2m,
+                humidity: `${data.current.relative_humidity_2m}%`,
+                windspeed: `${data.current.wind_speed_10m} km/h`,
+                description: "Current conditions",
+                time: data.current.time,
+              },
+              hourlyWeather: hourly,
+              dailyWeather: daily,
+              locationName,
+            })
+          );
+        }
+
+        setOfflineMessage("");
+        notificationApiRef.current?.showAppNotification(
+          "Weather updated",
+          `Latest weather for ${locationName} is ready.`,
+          `weather-${locationName}`
+        );
       } catch (error) {
         console.error(error);
+        setOfflineMessage("You are offline. Showing the last saved weather data.");
+        notificationApiRef.current?.showAppNotification(
+          "Offline mode",
+          "Showing the last saved weather data.",
+          `offline-${locationName}`
+        );
       }
     }
 
-        getWeather();}, 
-        
-        [latitude, longitude]);
+        getWeather();
+      }, [latitude, longitude, locationName]);
 
   const getCityCoordinates = async (cityName: string = searchCity) => {
     const trimmedCity = cityName.trim();
@@ -110,6 +174,11 @@ export const AppContent = () => {
       setLongitude(lon);
       setLocationName(`${name}${country ? `, ${country}` : ""}`);
       setSearchCity(name);
+      notificationApiRef.current?.showAppNotification(
+        "Location ready",
+        `Weather updates are being loaded for ${name}${country ? `, ${country}` : ""}.`,
+        `location-${name}`
+      );
     } catch (error) {
       console.error(error);
       alert("Unable to find that location.");
@@ -128,6 +197,11 @@ export const AppContent = () => {
         setLongitude(position.coords.longitude);
         setLocationName("Your current location");
         setSearchCity("");
+        notificationApiRef.current?.showAppNotification(
+          "Current location ready",
+          "Weather data is being refreshed for your current location.",
+          "current-location"
+        );
       },
       () => {
         alert("Location access was denied. Please allow location permission.");
@@ -139,8 +213,24 @@ export const AppContent = () => {
     getCityCoordinates(searchCity);
   };
 
+const handleNotificationReady = (api: NotificationApi) => {
+    notificationApiRef.current = api;
+  };
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    setTheme(nextTheme);
+    localStorage.setItem("weather-theme", nextTheme);
+  };
+
+  const toggleUnit = () => {
+    const nextUnit = unit === "celsius" ? "fahrenheit" : "celsius";
+    setUnit(nextUnit);
+    localStorage.setItem("weather-unit", nextUnit);
+  };
+
   return (
-    <ContentContainer className={styles["main-container"]}>
+    <ContentContainer className={styles["main-container"]}  >
       <ContentContainer className={styles.header}>
         <i
           className="bi bi-cloud-moon-fill"
@@ -150,25 +240,22 @@ export const AppContent = () => {
         <Text variant="h1">Weather App</Text>
 
         <div className={styles["left-content"]}>
-          <TextInput
-            type="text"
-            placeholder="Enter your location"
-            className={styles["search-input"]}
-            value={searchCity}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-              setSearchCity(e.target.value)
-            }
-          />
-
-          <Button label="Search" onClick={handleSearch} />
-
-          <Button
-            label="Use My Location"
-            className={styles["use-location-btn"]}
-            onClick={getCurrentLocation}
+          <MenuBar
+            searchCity={searchCity}
+            onSearchCityChange={setSearchCity}
+            onSearch={handleSearch}
+            onUseMyLocation={getCurrentLocation}
+            onThemeToggle={toggleTheme}
+            onUnitToggle={toggleUnit}
+            onNotificationReady={handleNotificationReady}
+            themeLabel={theme === "dark" ? "Light Theme" : "Dark Theme"}
+            unitLabel={unit === "celsius" ? "°C" : "°F"}
+            isDarkTheme={theme === "dark"}
           />
         </div>
       </ContentContainer>
+
+      {offlineMessage && <p style={{ color: "#f59e0b", fontWeight: 600 }}>{offlineMessage}</p>}
 
       {currentWeather && (
         <CurrentCard
@@ -180,8 +267,10 @@ export const AppContent = () => {
           time={currentWeather.time}
         />
       )}
-     <div id={styles.hourly}>
-      {hourlyWeather.map((hour) => (
+     
+     <ContentContainer className={styles.hourly}>
+
+       {hourlyWeather.map((hour) => (
         <HourlyCard
           units="celsius"
           humidity={hour.humidity}
@@ -191,12 +280,15 @@ export const AppContent = () => {
           temperature={hour.temperature}
         />
       ))}
+     </ContentContainer>
+      
+     
 
-      </div>
+      
       
 
-      <div id={styles.daily}>
-      {dailyWeather.map((day) => (
+   <ContentContainer className={styles.daily}>
+    {dailyWeather.map((day) => (
         <DailyCard
           key={day.date}
           date={day.date}
@@ -205,8 +297,10 @@ export const AppContent = () => {
           description={day.description}
         />
       ))}
+   </ContentContainer>
+      
 
-      </div>
+      
     </ContentContainer>
   );
 }; 

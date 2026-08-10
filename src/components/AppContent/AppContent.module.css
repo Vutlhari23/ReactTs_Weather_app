@@ -1,17 +1,101 @@
 .main-container {
   width: 100%;
-  max-width: 1100px;
+  max-width: 900px;
   margin: 0 auto;
   padding: 1.5rem;
+  border-radius: 30px;
+  background-color: rgb(164, 170, 153);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
 }
+
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
 }
+
+.left-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.menu-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.menu-toggle {
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 999px;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.search-input {
+  min-width: 220px;
+}
+
+.use-location-btn {
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+
+}
+
+.hourly,
+.daily {
+  display: flex;
+  justify-content: center;
+  gap :15px;
+  overflow-x: hidden;
+  background-color: #2563eb;
+  margin-top: 100px;
+  height: 30vh;
+}
+
 @media (max-width: 860px) {
-  .searchSection {
-    grid-template-columns: 1fr;
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .left-content {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .menu-bar {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .menu-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-input {
+    width: 100%;
+    min-width: 0;
   }
 }
 
