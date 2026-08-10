@@ -4,9 +4,11 @@
   margin: 0 auto;
   padding: 1.5rem;
   border-radius: 30px;
-  background-color: rgb(164, 170, 153);
+  background-image: url("../src/assets/bg-main2.png");
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
   overflow: hidden;
+  
+
 }
 
 .header {
