@@ -6,7 +6,8 @@
   justify-content: center;
   background-image: url("../src/assets/bg-main2.png");
   background-repeat: no-repeat;
- background-size: cover;
+  background-size: cover;
+  overflow: hidden;
  
 }
 #name-icon{

@@ -12,6 +12,7 @@ import type {
   HourlyWeather,
   DailyWeather,
 } from '../../type'
+import Searchbar from "../Searchbar/Searchbar";
 
 export const AppContent = () => {
   const [latitude, setLatitude] = useState<number | null>(null);
@@ -228,18 +229,41 @@ const handleNotificationReady = (api: NotificationApi) => {
     localStorage.setItem("weather-unit", nextUnit);
   };
 
+
+
+
+
+
+
+
+
+
+
+
+/***************************************************************************************************************
+ * 
+ * JSX
+ * 
+ *****************************************************************************************************************/
+
+
+
+
+
+
+
+
+
+
+
+
   return (
     <ContentContainer className={styles["main-container"]}  >
+
+
       <ContentContainer className={styles.header}>
-       
-
-      
-
-        <div className={styles["left-content"]}>
           <MenuBar
-            searchCity={searchCity}
-            onSearchCityChange={setSearchCity}
-            onSearch={handleSearch}
+
             onUseMyLocation={getCurrentLocation}
             onThemeToggle={toggleTheme}
             onUnitToggle={toggleUnit}
@@ -248,10 +272,19 @@ const handleNotificationReady = (api: NotificationApi) => {
             unitLabel={unit === "celsius" ? "°C" : "°F"}
             isDarkTheme={theme === "dark"}
           />
-        </div>
+          <Searchbar
+           searchCity={searchCity}
+           onSearchCity={setSearchCity}
+           onSearch={handleSearch}
+
+          
+          />
       </ContentContainer>
 
-      {offlineMessage && <p style={{ color: "#f59e0b", fontWeight: 600 }}>{offlineMessage}</p>}
+
+
+
+      {offlineMessage && <p style={{ color: "#1bae65", fontWeight: 600 }}>{offlineMessage}</p>}
 
       {currentWeather && (
         <CurrentCard

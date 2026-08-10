@@ -6,9 +6,8 @@ import { NotificationButton } from "../Notification/Notification";
 import type { NotificationApi } from "../Notification/Notification";
 
 type MenuBarProps = {
-  searchCity: string;
-  onSearchCityChange: (value: string) => void;
-  onSearch: () => void;
+  
+
   onUseMyLocation: () => void;
   onThemeToggle: () => void;
   onUnitToggle: () => void;
@@ -19,9 +18,7 @@ type MenuBarProps = {
 };
 
 export const MenuBar = ({
-  searchCity,
-  onSearchCityChange,
-  onSearch,
+
   onUseMyLocation,
   onThemeToggle,
   onUnitToggle,
@@ -33,16 +30,7 @@ export const MenuBar = ({
 
   return (
     <div className={styles["menu-bar"]}>
-      <TextInput
-        type="text"
-        placeholder="Enter your location"
-        className={styles["search-input"]}
-        value={searchCity}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-          onSearchCityChange(e.target.value)
-        }
-      />
-      <Button label="Search" onClick={onSearch} />
+    
 
       <div className={styles["menu-actions"]}>
         <button className={styles["menu-toggle"]} onClick={() => setMenuOpen((prev) => !prev)}>
