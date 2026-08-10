@@ -2,11 +2,19 @@
 #main_app_content {
   min-height: 100vh;
   padding: 2rem 1rem;
-  display: flex;
+  display: block;
   justify-content: center;
   background-image: url("../src/assets/bg-main2.png");
   background-repeat: no-repeat;
  background-size: cover;
+ 
+}
+#name-icon{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color:white;
+  gap:20px;
 }
 
 body {

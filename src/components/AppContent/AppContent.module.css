@@ -6,6 +6,7 @@
   border-radius: 30px;
   background-color: rgb(164, 170, 153);
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
 }
 
 .header {
@@ -63,13 +64,20 @@
 .hourly,
 .daily {
   display: flex;
-  justify-content: center;
-  gap :15px;
-  overflow-x: hidden;
-  background-color: #2563eb;
-  margin-top: 100px;
-  height: 30vh;
+  align-items: stretch;
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-top: 1rem;
+  min-height: 15rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.25rem 0.25rem 0.75rem;
+  scrollbar-width: none;
 }
+
+
 
 @media (max-width: 860px) {
   .header {

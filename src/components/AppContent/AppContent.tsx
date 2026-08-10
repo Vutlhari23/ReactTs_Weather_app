@@ -1,6 +1,5 @@
 import { ContentContainer } from "../ContentContainer/ContentContainer";
 import styles from "../AppContent/AppContent.module.css"
-import { Text } from "../Text/Text";
 import { useEffect, useRef, useState } from "react";
 import { CurrentCard} from '../CurrentCard/CurrentCard'
 import { DailyCard } from "../DailyCard/DailyCard"
@@ -232,12 +231,9 @@ const handleNotificationReady = (api: NotificationApi) => {
   return (
     <ContentContainer className={styles["main-container"]}  >
       <ContentContainer className={styles.header}>
-        <i
-          className="bi bi-cloud-moon-fill"
-          style={{ fontSize: "80px", paddingLeft: "10px" }}
-        ></i>
+       
 
-        <Text variant="h1">Weather App</Text>
+      
 
         <div className={styles["left-content"]}>
           <MenuBar

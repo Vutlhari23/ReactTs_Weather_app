@@ -1,9 +1,11 @@
-.hourly-card{  
-    border-radius: 14PX;
-    background-color: cornflowerblue;
-    padding: 1rem;
-    box-shadow: "0 6px 16px rgba(15, 23, 42, 0.08)";
-    border: "1px solid #e2e8f0";
-
+.hourly-card {
+  min-width: 120px;
+  flex: 0 0 auto;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1rem;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-align: center;
+  box-sizing: border-box;
 }
-
