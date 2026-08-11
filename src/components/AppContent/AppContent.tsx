@@ -181,7 +181,7 @@ export const AppContent = () => {
       );
     } catch (error) {
       console.error(error);
-      alert("Unable to find that location.");
+      alert("Unable to find the location.");
     }
   };
 
