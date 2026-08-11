@@ -1,4 +1,4 @@
-import Rain from "../../assets/Rain.png"
+import Rain from "../../assets/Partly.png"
 
 
 type CurrentCardProps = {
