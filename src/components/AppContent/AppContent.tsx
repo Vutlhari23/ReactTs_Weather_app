@@ -262,22 +262,19 @@ const handleNotificationReady = (api: NotificationApi) => {
 
 
       <ContentContainer className={styles.header}>
+        <Searchbar
+        searchCity={searchCity}
+            onSearchCity={setSearchCity}
+            onSearch={handleSearch}
+        />
           <MenuBar
-
+            
             onUseMyLocation={getCurrentLocation}
             onThemeToggle={toggleTheme}
             onUnitToggle={toggleUnit}
             onNotificationReady={handleNotificationReady}
             themeLabel={theme === "dark" ? "Light Theme" : "Dark Theme"}
             unitLabel={unit === "celsius" ? "°C" : "°F"}
-            isDarkTheme={theme === "dark"}
-          />
-          <Searchbar
-           searchCity={searchCity}
-           onSearchCity={setSearchCity}
-           onSearch={handleSearch}
-
-          
           />
       </ContentContainer>
 

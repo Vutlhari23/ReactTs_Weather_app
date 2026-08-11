@@ -1,20 +1,20 @@
 import React, { useState } from "react";
-import styles from "../AppContent/AppContent.module.css";
+import styles from "./Menubar.module.css";
 import { Button } from "../Button/Button";
 import { TextInput } from "../TextInput/TextInput";
 import { NotificationButton } from "../Notification/Notification";
 import type { NotificationApi } from "../Notification/Notification";
+import { ContentContainer } from "../ContentContainer/ContentContainer";
 
 type MenuBarProps = {
-  
 
+ 
   onUseMyLocation: () => void;
   onThemeToggle: () => void;
   onUnitToggle: () => void;
   onNotificationReady: (api: NotificationApi) => void;
   themeLabel: string;
   unitLabel: string;
-  isDarkTheme: boolean;
 };
 
 export const MenuBar = ({
@@ -29,38 +29,44 @@ export const MenuBar = ({
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className={styles["menu-bar"]}>
-    
 
-      <div className={styles["menu-actions"]}>
-        <button className={styles["menu-toggle"]} onClick={() => setMenuOpen((prev) => !prev)}>
-          ☰
-        </button>
-        {menuOpen && (
-          <>
-           
-            <Button
-              label="Use My Location"
-              className={styles["use-location-btn"]}
-              onClick={onUseMyLocation}
-            />
-            <NotificationButton
-              className={styles["use-location-btn"]}
-              onNotificationReady={onNotificationReady}
-            />
-            <Button
-              label={themeLabel}
-              className={styles["use-location-btn"]}
-              onClick={onThemeToggle}
-            />
-            <Button
-              label={unitLabel}
-              className={styles["use-location-btn"]}
-              onClick={onUnitToggle}
-            />
-          </>
-        )}
+    <div className={styles["menu-bar"]}>
+      <ContentContainer className={styles.hr}>
+
+  
+      <ContentContainer>
+      <button
+        className={styles["menu-toggle"]}
+        onClick={() => setMenuOpen((prev) => !prev)}
+        aria-expanded={menuOpen}
+        aria-label="Open menu"
+      >
+        ☰
+      </button>
+      </ContentContainer>
+    </ContentContainer>
+      <div className={`${styles["menu-panel"]} ${menuOpen ? styles.open : ""}`}>
+        <Button
+          label="Use My Location"
+          className={styles["menu-item"]}
+          onClick={onUseMyLocation}
+        />
+        <NotificationButton
+          className={styles["menu-item"]}
+          onNotificationReady={onNotificationReady}
+        />
+        <Button
+          label={themeLabel}
+          className={styles["menu-item"]}
+          onClick={onThemeToggle}
+        />
+        <Button
+          label={unitLabel}
+          className={styles["menu-item"]}
+          onClick={onUnitToggle}
+        />
       </div>
     </div>
+   
   );
 };
