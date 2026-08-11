@@ -1,5 +1,5 @@
 import Rain from "../../assets/Rain.png"
-import styles from  "../CurrentCard/Current.module.css"
+
 
 type CurrentCardProps = {
     city: string;

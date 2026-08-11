@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import  { useState } from "react";
 import styles from "./Menubar.module.css";
 import { Button } from "../Button/Button";
-import { TextInput } from "../TextInput/TextInput";
+
 import { NotificationButton } from "../Notification/Notification";
 import type { NotificationApi } from "../Notification/Notification";
 import { ContentContainer } from "../ContentContainer/ContentContainer";
