@@ -1,4 +1,13 @@
-img{
- width: 40px;
- height: 40px;
+.current-card{
+border-radius: 16px;
+text-align: center;
+justify-content: center;
+line-height: 2px;
+display: flex;
+align-items: center;
+
+}
+
+.wind-card{
+    line-height: 12px;
 }

@@ -55,11 +55,7 @@ export const MenuBar = ({
           className={styles["menu-item"]}
           onNotificationReady={onNotificationReady}
         />
-        <Button
-          label={themeLabel}
-          className={styles["menu-item"]}
-          onClick={onThemeToggle}
-        />
+
         <Button
           label={unitLabel}
           className={styles["menu-item"]}

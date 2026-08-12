@@ -4,7 +4,7 @@
   padding: 2rem 1rem;
   display: block;
   justify-content: center;
-  background-image: url("../src/assets/bgimg.png");
+
   background-repeat: no-repeat;
   background-size: cover;
   overflow: hidden;
@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color:white;
+
   gap:20px;
 }
 

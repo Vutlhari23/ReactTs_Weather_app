@@ -5,6 +5,8 @@ export interface CurrentWeather {
     windspeed: string;
     description: string;
     time: string;
+    weatherCode: number;
+    isDay: number;
 }
 
 export interface HourlyWeather {
@@ -13,6 +15,8 @@ export interface HourlyWeather {
     windspeed: string;
     time: string;
     humidity: string;
+    weatherCode: number;
+    isDay: number;
 }
 
 export interface DailyWeather {
@@ -20,5 +24,7 @@ export interface DailyWeather {
     high: number;
     low: number;
     description: string;
+    weatherCode: number;
+    isDay: number;
 }
 
