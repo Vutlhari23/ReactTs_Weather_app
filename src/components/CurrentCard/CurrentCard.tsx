@@ -38,15 +38,14 @@ export const CurrentCard = ({
         <ContentContainer className={styles['current-card']}>
            
             <ContentContainer>
-             <h3>{city}</h3>
+            <h3>{city}</h3>
             <img src={pic} alt="WeatherIcon"   />
             <p style={{ fontSize: "2rem", fontWeight: 700 }}>{Math.round(temperature)}°{units === "celsius" ? "C" : "F"}</p>
             <p>{formattedTime}</p>
             </ContentContainer>
             <ContentContainer className={styles['wind-card']}>
             <p>Humidity: {humidity}</p>
-            <p>Wind speed: {windspeed}</p>
-            
+            <p>Wind speed: {windspeed}</p>   
             </ContentContainer>
         </ContentContainer>
     );

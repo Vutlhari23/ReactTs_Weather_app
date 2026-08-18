@@ -28,3 +28,10 @@ export interface DailyWeather {
     isDay: number;
 }
 
+export type SavedLocations = {
+    name: string;
+    latitude: number,
+    longitude: number,
+}
+
+

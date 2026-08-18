@@ -15,14 +15,23 @@
 
 .header {
   display: flex;
+  align-items: center;
+  text-align: center;
   justify-content: space-between;
-  margin-bottom: 50px;
+ 
 }
 .card{
     margin-bottom: 40px;
 
 }
-
+.a1{
+  background-color: blue;
+}
+.a2{
+  display: flex;
+  background-color: darkorange;
+  padding: 15px;
+}
 
 
 
@@ -56,6 +65,58 @@
   border-radius: 12px; 
 
 }
+.toogle-container{
+
+ align-items: center;
+ justify-content: space-between;
+ display: flex;
+ gap: 10px;
+
+
+}
+/* CREATE MY OWN switch*/
+.switch{
+  width: 50px;
+  height: 25px;
+  display: inline-block;
+  position: relative;
+}
+/*Remove the default broser checkbox*/
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/*Create my own switch*/
+.slider{
+  cursor: pointer;
+  position: absolute; /*Allows the slkide to be potioned inside the switch*/
+  inset: 0;
+  background-color: grey;
+  border-radius: 30px;
+  transition: 0.3s;
+
+}
+.slider::before{
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left:3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 30px;
+  border: 50%;
+  transition: 0.3s;
+}
+.switch input:checked + .slider{
+  background: #f321b4;
+
+}.switch input:checked + .slider::before{
+ transform: translateX(24px);
+}
+
 
 
 
