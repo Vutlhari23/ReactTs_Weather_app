@@ -1,75 +1,96 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+#Weather App
 
-Currently, two official plugins are available:
+A responsive weather appliactation  built with React and Typescript that provode the users with real-time weather information and forecasts. Users can search for different locations,voew current weather conditiond,check hourly and daily forecasts, save theitr favourite locations and access the previously cached weather information when offline.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+********************************************
+FEATURES :
 
-## React Compiler
+📍 Current Location — Automatically retrieve weather information based on the user's location.
+🔎 Search Locations — Search for weather information by city or location.
+🌡️ Current Weather — View current temperature, humidity, wind speed, and weather conditions.
+🕐 Hourly Forecast — View upcoming hourly weather information.
+📅 Daily Forecast — View weather predictions for upcoming days.
+💾 Saved Locations — Save frequently visited locations for quick access.
+🌐 Offline Access — Access cached weather information when there is no internet connection.
+🌡️ Temperature Units — Switch between Celsius and Fahrenheit.
+🎨 Dynamic Weather UI — Weather information and icons change according to the current weather conditions.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+***********************************************
+TECHNOLOGIES USED:
 
-## Expanding the ESLint configuration
+*React
+*Typescript
+*CSS
+*React Hooks
+  -userState
+  -UseEffect
+*Open-Meteo API
+*Geocoding API
+*Local Storage
+*Browser Geolocation API
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+************************************************
+📂 PROJECT FEATURES
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Current Weather
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Displays the current weather conditions for the selected location, including temperature, humidity, wind speed, and weather status.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Hourly Forecast
 
-```
+Allows users to view the expected weather conditions for upcoming hours.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Daily Forecast
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Provides a forecast for the upcoming days, including minimum and maximum temperatures and precipitation probability.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Location Search
 
-```
+Users can search for a city and retrieve its weather information using the location's latitude and longitude.
+
+Saved Locations
+
+Users can save locations and access them later. Saved locations are stored in the browser using Local Storage.
+
+Weather Cache
+
+Weather information is cached in Local Storage so that previously retrieved information can still be displayed when the user is offline.
+
+Temperature Conversion
+
+Users can switch between:
+
+Celsius (°C)
+Fahrenheit (°F)
+
+
+************************************************
+🚀 INSTRUCTIONS TO RUN THE PROJECT
+1. Clone the Repository
+git clone <your-repository-url>
+2. Navigate to the Project Folder
+cd <your-project-folder>
+3. Install Dependencies
+npm install
+4. Start the Development Server
+npm run dev
+5. Open the Application
+
+Open the local development URL provided by Vite in your browser, usually:
+
+http://localhost:5173\
+
+********************************************************
+🎯 PROJECT GOAL
+
+The goal of this project is to create a simple, responsive, and user-friendly weather application while demonstrating the use of React, TypeScript, APIs, React Hooks, Local Storage, browser APIs, and responsive CSS design.
+
+
+*********************************************************
+
+👩‍💻 AUTHOR
+
+Vutlhari Maswanganyi
+
+Computer Science Developer
