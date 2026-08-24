@@ -1,0 +1,8 @@
+button {
+  background-color: black;
+  width: 5 rem;
+  height: 2.rem;
+  border: none;
+  background-color: white;
+  cursor: pointer;
+}

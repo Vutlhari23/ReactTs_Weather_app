@@ -1,18 +1,18 @@
+import styles from '../Button/Button.module.css'
 type ButtonProp ={
     className?:string,
     label?: React.ReactNode,
     onClick ?: () => void,
-    style? : React.CSSProperties
 }
 
-export const Button = ({className,label,onClick,style}: ButtonProp) => {
+export const Button = ({className,label,onClick}: ButtonProp) => {
     return(
       <div>
           <button 
-          className={className} 
-          onClick={onClick}
-          style ={{width:"5rem", height: "2.3rem",border: "none",backgroundColor:"white",...style}}>
-            {label}
+            className={className}
+            onClick={onClick}
+          >
+          {label}
           </button>
         
       </div>

@@ -4,26 +4,18 @@
   padding: 2rem 1rem;
   display: block;
   justify-content: center;
-
   background-repeat: no-repeat;
   background-size: cover;
   overflow: hidden;
  
 }
-#name-icon{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap:20px;
-}
 
 body {
   margin: 0;
-  font-family: Inter, Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+ font-family: Inter, Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
 }
-
 button {
+  
   cursor: pointer;
 }
